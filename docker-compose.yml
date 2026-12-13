@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8011:8000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET}
+      DB_PATH: /data/app.db
+    volumes:
+      - api_data:/data   # keeps the SQLite file when containers are recreated
+
+volumes:
+  api_data:
